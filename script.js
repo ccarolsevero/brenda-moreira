@@ -6,25 +6,6 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const faq = document.querySelector("[data-faq]");
-  if (faq) {
-    faq.querySelectorAll(".faq-item button").forEach((button) => {
-      button.addEventListener("click", () => {
-        const open = button.getAttribute("aria-expanded") === "true";
-        faq.querySelectorAll(".faq-item button").forEach((other) => {
-          const panel = document.getElementById(other.getAttribute("aria-controls"));
-          other.setAttribute("aria-expanded", "false");
-          if (panel) panel.hidden = true;
-        });
-        if (!open) {
-          const panel = document.getElementById(button.getAttribute("aria-controls"));
-          button.setAttribute("aria-expanded", "true");
-          if (panel) panel.hidden = false;
-        }
-      });
-    });
-  }
-
   const onScroll = () => {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 28);
